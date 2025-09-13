@@ -6,7 +6,6 @@ import CartWidget from './CartWidget.jsx';
 import { Link, NavLink } from 'react-router-dom';
 
 function NavBar({ categories = [] }) {
-    // 👇 Links fijos en el menú principal
     const extraLinks = [
         { name: "Ofertas", path: "/ofertas" },
         { name: "Novedades", path: "/novedades" },
@@ -15,18 +14,21 @@ function NavBar({ categories = [] }) {
     ];
 
     return (
-        <Navbar expand="lg" className="bg-body-tertiary">
-            <Container>
-                <Navbar.Brand as={Link} to="/">Caleta Bike Shop</Navbar.Brand>
-                <Navbar.Toggle aria-controls="basic-navbar-nav" />
-                <Navbar.Collapse id="basic-navbar-nav">
-                    <Nav className="me-auto">
+        <Navbar expand="lg" bg="dark" variant="dark" fixed="top" className="shadow-sm">
+            <Container fluid>
+                <Navbar.Brand as={Link} to="/" className="fw-semibold">
+                    Caleta Bike Shop
+                </Navbar.Brand>
 
-                        <Nav.Link as={NavLink} to="/">Inicio</Nav.Link>
+                <Navbar.Toggle aria-controls="main-nav" />
+                <Navbar.Collapse id="main-nav">
+                    <Nav className="me-auto align-items-lg-center">
+                        <Nav.Link as={NavLink} to="/" end>
+                            Inicio
+                        </Nav.Link>
 
-                        {/* Dropdown con categorías de la API */}
-                        <NavDropdown title="Categorías" id="basic-nav-dropdown">
-                            {categories.map(category => (
+                        <NavDropdown title="Categorías" id="cats-dropdown" menuVariant="dark">
+                            {categories.map((category) => (
                                 <NavDropdown.Item
                                     as={Link}
                                     to={`/category/${category}`}
@@ -37,16 +39,17 @@ function NavBar({ categories = [] }) {
                             ))}
                         </NavDropdown>
 
-                        {/* Links fijos como parte del menú principal */}
                         {extraLinks.map(link => (
                             <Nav.Link as={NavLink} to={link.path} key={link.name}>
                                 {link.name}
                             </Nav.Link>
                         ))}
-
                     </Nav>
+
+                    <div className="d-flex ms-lg-3">
+                        <CartWidget />
+                    </div>
                 </Navbar.Collapse>
-                <CartWidget />
             </Container>
         </Navbar>
     );

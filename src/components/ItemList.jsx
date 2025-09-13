@@ -6,7 +6,7 @@ import Item from "./Item"
 function ItemList({items}) {
     return (
         <Container className='mt-5'>
-            <Row>
+            <Row className="g-4">
                 {items.map(item =><Item item={item} key={item.id}/>)}
             </Row>
         </Container>
