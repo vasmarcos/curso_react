@@ -1,24 +1,31 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { Routes, Route } from "react-router-dom";
+import NavBarContainer from "./components/NavBarContainer.jsx";
+import ItemListContainer from "./components/ItemListContainer.jsx";
+import ItemDetailContainer from "./components/ItemDetailContainer.jsx";
 
-//Import carpeta components
-import NavBar from './components/NavBar.jsx'
-import ItemListContainer from './components/ItemListContainer.jsx'
+import Ofertas from "./pages/Ofertas.jsx";
+import Novedades from "./pages/Novedades.jsx";
+import Contacto from "./pages/Contacto.jsx";
+import Servicios from "./pages/Servicios.jsx";
 
-function App() {
-
+export default function App() {
   return (
-    <div style={{ fontFamily: 'system-ui, Arial, sans-serif' }}>
-      {/* NavBar se renderiza en App */}
-      <NavBar brand="Caleta Bike Shop" />
+    <>
+      <NavBarContainer brand="Caleta Bike Shop" />
 
+      <Routes>
+        <Route path="/" element={<ItemListContainer />} />
+        <Route path="/category/:id" element={<ItemListContainer />} />
+        <Route path="/item/:id" element={<ItemDetailContainer />} />
 
-      {/* ItemListContainer se renderiza en App con props */}
-      <ItemListContainer message="¡Bienvenido/a! a Caleta Bike Shops  🚴‍♀️" />
-    </div>
-  )
+        {/* Páginas fijas del menú principal */}
+        <Route path="/ofertas" element={<Ofertas />} />
+        <Route path="/novedades" element={<Novedades />} />
+        <Route path="/contacto" element={<Contacto />} />
+        <Route path="/servicios" element={<Servicios />} />
+
+        <Route path="*" element={<h2 className="p-4">Página no encontrada</h2>} />
+      </Routes>
+    </>
+  );
 }
-
-export default App

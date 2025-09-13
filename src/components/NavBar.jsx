@@ -1,47 +1,55 @@
-import React from 'react'
-import CartWidget from './CartWidget.jsx'
+import Container from 'react-bootstrap/Container';
+import Nav from 'react-bootstrap/Nav';
+import Navbar from 'react-bootstrap/Navbar';
+import NavDropdown from 'react-bootstrap/NavDropdown';
+import CartWidget from './CartWidget.jsx';
+import { Link, NavLink } from 'react-router-dom';
 
-
-export default function NavBar({ brand = 'Mi Tienda' }) {
-    const links = [
-        { href: '#inicio', label: 'Inicio' },
-        { href: '#bicis', label: 'Bicis' },
-        { href: '#indumentaria', label: 'Indumentaria' },
-        { href: '#equipamiento', label: 'Equipamiento' },
-        { href: '#servicios', label: 'Servicios' },
-        { href: '#contactanos', label: 'Contactanos' },
-    ]
-
+function NavBar({ categories = [] }) {
+    // 👇 Links fijos en el menú principal
+    const extraLinks = [
+        { name: "Ofertas", path: "/ofertas" },
+        { name: "Novedades", path: "/novedades" },
+        { name: "Contacto", path: "/contacto" },
+        { name: "Servicios", path: "/servicios" }
+    ];
 
     return (
-        <header style={{
-            position: 'sticky', top: 0, zIndex: 50,
-            background: '#fff', borderBottom: '1px solid #eee'
-        }}>
-            <nav style={{
-                maxWidth: 1120, margin: '0 auto', height: 64,
-                display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                padding: '0 16px'
-            }}>
-                {/* Logo / Marca */}
-                <a href="#" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none', color: 'inherit' }}>
-                    <span style={{ fontSize: 20, fontWeight: 700 }}>{brand}</span>
-                </a>
+        <Navbar expand="lg" className="bg-body-tertiary">
+            <Container>
+                <Navbar.Brand as={Link} to="/">Caleta Bike Shop</Navbar.Brand>
+                <Navbar.Toggle aria-controls="basic-navbar-nav" />
+                <Navbar.Collapse id="basic-navbar-nav">
+                    <Nav className="me-auto">
 
+                        <Nav.Link as={NavLink} to="/">Inicio</Nav.Link>
 
-                {/* Enlaces de navegación */}
-                <ul style={{ display: 'flex', gap: 16, listStyle: 'none', margin: 0, padding: 0 }}>
-                    {links.map(l => (
-                        <li key={l.label}>
-                            <a href={l.href} style={{ color: '#333', textDecoration: 'none' }}>{l.label}</a>
-                        </li>
-                    ))}
-                </ul>
+                        {/* Dropdown con categorías de la API */}
+                        <NavDropdown title="Categorías" id="basic-nav-dropdown">
+                            {categories.map(category => (
+                                <NavDropdown.Item
+                                    as={Link}
+                                    to={`/category/${category}`}
+                                    key={category}
+                                >
+                                    {category}
+                                </NavDropdown.Item>
+                            ))}
+                        </NavDropdown>
 
+                        {/* Links fijos como parte del menú principal */}
+                        {extraLinks.map(link => (
+                            <Nav.Link as={NavLink} to={link.path} key={link.name}>
+                                {link.name}
+                            </Nav.Link>
+                        ))}
 
-                {/* CartWidget se renderiza dentro de NavBar */}
-                <CartWidget count={2} onClick={() => alert('Ir al carrito (TODO)')} />
-            </nav>
-        </header>
-    )
+                    </Nav>
+                </Navbar.Collapse>
+                <CartWidget />
+            </Container>
+        </Navbar>
+    );
 }
+
+export default NavBar;
