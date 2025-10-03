@@ -31,10 +31,10 @@ function NavBar({ categories = [] }) {
                             {categories.map((category) => (
                                 <NavDropdown.Item
                                     as={Link}
-                                    to={`/category/${category}`}
-                                    key={category}
+                                    to={`/category/${category.categoryName}`}
+                                    key={category.docId}
                                 >
-                                    {category}
+                                    {category.categoryName}
                                 </NavDropdown.Item>
                             ))}
                         </NavDropdown>

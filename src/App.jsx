@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import Banner from "./components/Banner.jsx";
 import NavBarContainer from "./components/NavBarContainer.jsx";
 import ItemListContainer from "./components/ItemListContainer.jsx";
 import ItemDetailContainer from "./components/ItemDetailContainer.jsx";
@@ -12,7 +13,7 @@ export default function App() {
   return (
     <>
       <NavBarContainer brand="Caleta Bike Shop" />
-      {/* Este Container centra y limita el ancho del contenido en todas las rutas */}
+      <Banner img="https://vasmarcos.github.io/caleta-bikeshop/img/slidebar/slide-02.jpeg" height={420} />
       <Container className="py-4">
         <Routes>
           <Route path="/" element={<ItemListContainer />} />

@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import NavBar from './NavBar.jsx';
+import { getCategories } from '../firebase/db.js';
+
 
 function NavBarContainer ({ brand = 'Mi Tienda' }) {
   
     const [categories, setCategories] = useState([])
 
     useEffect (()=>{
-        fetch('https://dummyjson.com/products/category-list')
-        .then(res => res.json())
-        .then(data => setCategories(data))
-        .catch(err => console.error("Error cargando categorías:", err));
+        getCategories()
+            .then(data => setCategories(data))
     },[]) 
 
     return (

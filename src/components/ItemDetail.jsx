@@ -10,7 +10,7 @@ function ItemDetail({ item }) {
             <Row className="align-items-center">
                 <Col md={5} className="text-center mb-4 mb-md-0">
                     <Image
-                        src={item?.thumbnail}
+                        src={item?.image}
                         alt={item?.title}
                         fluid
                         rounded
@@ -23,7 +23,8 @@ function ItemDetail({ item }) {
                     <h4 className="text-success mb-3">${item?.price}</h4>
                     <p className="text-muted">{item?.description}</p>
                     <div className="mt-3">
-                        <Counter />
+                        <Counter/>
+                        <p className="text-muted d-line">({item?.stock} disponibles)</p>
                     </div>
                 </Col>
             </Row>
