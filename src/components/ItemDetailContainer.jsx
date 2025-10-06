@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import ItemDetail from "./ItemDetail";
-import { getItemByDocId} from "../firebase/db";
+import { getItemByDocId } from "../firebase/db";
 
 function ItemDetailContainer() {
   const { id } = useParams(); // este "id" es el docId de Firestore

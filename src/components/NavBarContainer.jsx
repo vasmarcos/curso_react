@@ -3,14 +3,14 @@ import NavBar from './NavBar.jsx';
 import { getCategories } from '../firebase/db.js';
 
 
-function NavBarContainer ({ brand = 'Mi Tienda' }) {
-  
+function NavBarContainer({ brand = 'Mi Tienda' }) {
+
     const [categories, setCategories] = useState([])
 
-    useEffect (()=>{
+    useEffect(() => {
         getCategories()
             .then(data => setCategories(data))
-    },[]) 
+    }, [])
 
     return (
         <NavBar brand={brand} categories={categories}></NavBar>

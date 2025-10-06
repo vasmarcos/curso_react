@@ -7,7 +7,7 @@ function ItemList({ items }) {
         <Container className='mt-5'>
             <Row>
                 {items.map((item) => (
-                    <Item key={item.docId} item={item} /> 
+                    <Item key={item.docId} item={item} />
                 ))}
             </Row>
         </Container>

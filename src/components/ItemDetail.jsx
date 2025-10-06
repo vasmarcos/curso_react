@@ -22,9 +22,9 @@ function ItemDetail({ item }) {
                     <h2 className="fw-bold">{item?.title}</h2>
                     <h4 className="text-success mb-3">${item?.price}</h4>
                     <p className="text-muted">{item?.description}</p>
+                    <h5>Stock disponible: {item?.stock} </h5>
                     <div className="mt-3">
-                        <Counter/>
-                        <p className="text-muted d-line">({item?.stock} disponibles)</p>
+                        <Counter item={item}/>
                     </div>
                 </Col>
             </Row>

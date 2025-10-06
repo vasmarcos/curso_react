@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect} from 'react'
 import ItemList from './ItemList'
 import { data, useParams } from 'react-router-dom'
 import { getItems, getItemByCategory } from '../firebase/db'
@@ -6,12 +6,14 @@ import { getItems, getItemByCategory } from '../firebase/db'
 function ItemListContainer() {
   const [items, setItems] = useState([])
   const { id } = useParams()
+  
 
   useEffect(() => {
-    if(id){
+    
+    if (id) {
       getItemByCategory(id)
-        .then(data=> setItems(data))
-    }else{
+        .then(data => setItems(data))
+    } else {
       getItems()
         .then(data => setItems(data))
     }

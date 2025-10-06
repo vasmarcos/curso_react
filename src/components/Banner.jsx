@@ -16,7 +16,7 @@ export default function Banner({
       style={{
         position: 'relative',
         width: '100%',
-        height: bannerHeight,        
+        height: bannerHeight,
         backgroundImage: `linear-gradient(0deg, rgba(0,0,0,.45), rgba(0,0,0,.1)), url(${img})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
