@@ -1,7 +1,12 @@
 # 🛒 Caleta Bike Shop
 
+[![Deploy on Vercel](https://vercelbadge.vercel.app/api/vasmarcos/curso_react)](https://caleta-bike-shop.vercel.app)
+
 **Caleta Bike Shop** es un **e-commerce desarrollado en React** como proyecto educativo.  
 Permite a los usuarios **visualizar productos, filtrarlos por categoría, agregarlos al carrito de compras según disponibilidad** y **finalizar la compra** completando sus datos.  
+
+👉 **Deployment:** [https://caleta-bike-shop.vercel.app](https://caleta-bike-shop.vercel.app)  
+_(El proyecto está desplegado con [Vercel](https://vercel.com/))_
 
 ---
 
@@ -25,6 +30,7 @@ Permite a los usuarios **visualizar productos, filtrarlos por categoría, agrega
 - [React Router DOM](https://reactrouter.com/en/main) – Navegación en entorno web.  
 - [React Bootstrap](https://react-bootstrap.github.io/) – Componentes de UI listos para usar.  
 - [Firebase](https://firebase.google.com/docs) – Backend (Firestore, autenticación y persistencia).  
+- [Vercel](https://vercel.com/) – Plataforma de despliegue.
 
 ---
 
@@ -34,5 +40,6 @@ Permite a los usuarios **visualizar productos, filtrarlos por categoría, agrega
 ```bash
 git clone https://github.com/vasmarcos/curso_react.git
 cd curso_react
-git checkout entrega02
+git checkout main
+
           
