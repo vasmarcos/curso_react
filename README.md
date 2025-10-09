@@ -5,7 +5,7 @@
 **Caleta Bike Shop** es un **e-commerce desarrollado en React** como proyecto educativo.  
 Permite a los usuarios **visualizar productos, filtrarlos por categoría, agregarlos al carrito de compras según disponibilidad** y **finalizar la compra** completando sus datos.  
 
-👉 **Deployment:** [https://caleta-bike-shop.vercel.app](https://caleta-bike-shop.vercel.app)  
+👉 **Deployment:** [https://curso-react-green.vercel.app/](https://curso-react-green.vercel.app/)  
 _(El proyecto está desplegado con [Vercel](https://vercel.com/))_
 
 ---
