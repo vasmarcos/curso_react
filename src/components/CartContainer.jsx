@@ -34,9 +34,9 @@ function CartContainer() {
     const confirmDelete = () => {
         if (pendingDelete?.type === "item") {
             if (pendingDelete.id != null) {
-                removeItem(pendingDelete.id);          
+                removeItem(pendingDelete.id);
             } else if (typeof pendingDelete.index === "number") {
-                removeItemAt(pendingDelete.index);   
+                removeItemAt(pendingDelete.index);
             }
         } else if (pendingDelete?.type === "all") {
             clearCart();
@@ -47,7 +47,10 @@ function CartContainer() {
     if (cart.length === 0) {
         return (
             <div className="p-4 text-center">
-                🛒 <strong>No hay productos en el carrito</strong>
+                <p className="mb-3">
+                    🛒 <strong>No hay productos en el carrito</strong>
+                </p>
+                <button className="btn btn-primary" onClick={() => navigate("/")}> Ver productos </button>
             </div>
         );
     }
