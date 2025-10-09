@@ -4,7 +4,7 @@ import ItemDetail from "./ItemDetail";
 import { getItemByDocId } from "../firebase/db";
 
 function ItemDetailContainer() {
-  const { id } = useParams(); // este "id" es el docId de Firestore
+  const { id } = useParams(); 
   const [item, setItem] = useState(null);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState("");

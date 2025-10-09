@@ -12,46 +12,40 @@ import { app } from "./config";
 
 const db = getFirestore(app)
 
+const normalizeDoc = (d) => {
+  const data = d.data();
+  const id = d.id;
+  return { id, docId: id, ...data }; 
+};
 
 // Obtener todos los productos
 export const getItems = async () => {
-  const querySnapshot = await getDocs(collection(db, "productos"));
-  const items = [];
-  querySnapshot.forEach((d) => {
-    items.push({ ...d.data(), docId: d.id });
-  });
-  return items;
+  const snap = await getDocs(collection(db, "productos"));
+  return snap.docs.map(normalizeDoc);
 };
 
-// Obtener todos las categorias
+// Obtener todas las categorías
 export const getCategories = async () => {
-  const querySnapshot = await getDocs(collection(db, "categorias"));
-  const categories = [];
-  querySnapshot.forEach((d) => {
-    categories.push({ ...d.data(), docId: d.id });
-  });
-  return categories;
+  const snap = await getDocs(collection(db, "categorias"));
+  return snap.docs.map(normalizeDoc);
 };
 
-// Obtener un producto por su docId
+// Obtener un producto por su id (antes docId)
 export const getItemByDocId = async (docId) => {
-  const snap = await getDoc(doc(db, "productos", docId));
-  return snap.exists() ? { docId: snap.id, ...snap.data() } : null;
+  const ref = doc(db, "productos", docId);
+  const snap = await getDoc(ref);
+  return snap.exists() ? { id: snap.id, docId: snap.id, ...snap.data() } : null;
 };
 
-// Obtener los producto por su categoria
+// Obtener productos por categoría
 export const getItemByCategory = async (category) => {
-  const q = query(collection(db,"productos"),where("category","==",category))
-  const items = []
-  const querySnapshot = await getDocs(q)
-  querySnapshot.forEach((doc)=>{
-    items.push({...doc.data(), docId:doc.id})
-  }) 
-  return items;
+  const q = query(collection(db, "productos"), where("category", "==", category));
+  const snap = await getDocs(q);
+  return snap.docs.map(normalizeDoc);
 };
 
-// Crear orden de comprar y guardarla en la base de datos
+// Crear orden de compra
 export const createOrder = async (order) => {
-    const docRef = await addDoc(collection(db, "ordenes"), order)
-    console.log("Document written with ID: ", docRef.id)
-}
+  const docRef = await addDoc(collection(db, "ordenes"), order);
+  return docRef.id;
+};
